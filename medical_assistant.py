@@ -122,9 +122,11 @@ def build_tree(rows: list[dict], labels: list[str], available: list[str],
     return node
 
 
-def tree_predict(tree: dict, row: dict) -> str:
+def tree_predict(tree: dict, row: dict, path: list | None = None) -> str:
     node = tree
     while "feature" in node:
+        if path is not None:
+            path.append((node["feature"], row[node["feature"]]))
         node = node["yes" if row[node["feature"]] else "no"]
     return node["label"]
 
@@ -186,13 +188,13 @@ def train(data_path: Path = DATA_PATH, model_path: Path = MODEL_PATH,
     return report
 
 
-def predict(symptoms: dict[str, int], model_path: Path = MODEL_PATH) -> str:
+def predict(symptoms: dict[str, int], model_path: Path = MODEL_PATH, *, path=None) -> str:
     if set(symptoms) != set(FEATURES) or any(value not in (0, 1) for value in symptoms.values()):
         raise ValueError("Provide a 0 or 1 for every listed symptom")
     bundle = json.loads(model_path.read_text(encoding="utf-8"))
     if bundle["features"] != FEATURES:
         raise ValueError("Model features differ from this version of the app; retrain the model")
-    return tree_predict(bundle["tree"], symptoms)
+    return tree_predict(bundle["tree"], symptoms, path)
 
 
 def ask_yes_no(question: str) -> bool:
@@ -210,7 +212,7 @@ def chat(model_path: Path = MODEL_PATH) -> None:
         raise FileNotFoundError("No trained model found. Run: python medical_assistant.py train")
     print("\nPersonalised Medical Assistance — learning demo")
     print(WARNING)
-    print("Answer a few yes/no questions. Type Ctrl+C to stop.\n")
+    print("Use only fictional examples. Answer a few yes/no questions. Type Ctrl+C to stop.\n")
     while True:
         if (
             ask_yes_no("Do you have chest pain or pressure?") or
@@ -225,7 +227,12 @@ def chat(model_path: Path = MODEL_PATH) -> None:
             if not any(answers.values()):
                 print("\nNo modeled symptoms were selected. No category shown.\n")
             else:
-                print(f"\nClosest synthetic pattern: {predict(answers, model_path)}")
+                path = []
+                prediction = predict(answers, model_path, path=path)
+                print(f"\nClosest synthetic pattern: {prediction}")
+                print("Decision path through the synthetic tree:")
+                for feature, value in path:
+                    print(f"  {SYMPTOMS[feature]} = {'yes' if value else 'no'}")
                 print(f"{WARNING}\n")
         if not ask_yes_no("Check another symptom set?"):
             break

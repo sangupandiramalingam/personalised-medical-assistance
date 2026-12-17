@@ -36,7 +36,10 @@ class WorkflowTests(unittest.TestCase):
             self.assertTrue(report_file.exists())
             self.assertGreaterEqual(report["accuracy"], 0)
             self.assertLessEqual(report["accuracy"], 1)
-            answer = predict({name: 0 for name in FEATURES}, model)
+            steps = []
+            answer = predict({name: 0 for name in FEATURES}, model, path=steps)
+            self.assertTrue(steps)
+            self.assertTrue(all(k in FEATURES and value == 0 for k,value in steps))
             self.assertIn(answer, report["confusion_matrix"]["labels"])
         finally:
             for path in (dataset, model, report_file):

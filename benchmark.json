@@ -1,0 +1,114 @@
+{
+  "source": "UCI Dermatology, DOI 10.24432/C5FK5P",
+  "method": "Five folds grouped by identical clinical features, seed 42",
+  "fold_sizes": [
+    74,
+    73,
+    73,
+    73,
+    73
+  ],
+  "records": 366,
+  "predictors": 11,
+  "baseline_accuracy": 0.306,
+  "macro_f1": 0.8318,
+  "accuracy": 0.8552,
+  "classification_report": {
+    "Chronic dermatitis": {
+      "precision": 0.7321,
+      "recall": 0.7885,
+      "f1": 0.7593,
+      "support": 52
+    },
+    "Lichen planus": {
+      "precision": 1.0,
+      "recall": 0.9583,
+      "f1": 0.9787,
+      "support": 72
+    },
+    "Pityriasis rosea": {
+      "precision": 0.9231,
+      "recall": 0.7347,
+      "f1": 0.8182,
+      "support": 49
+    },
+    "Pityriasis rubra pilaris": {
+      "precision": 0.7895,
+      "recall": 0.75,
+      "f1": 0.7692,
+      "support": 20
+    },
+    "Psoriasis": {
+      "precision": 0.9035,
+      "recall": 0.9196,
+      "f1": 0.9115,
+      "support": 112
+    },
+    "Seborrheic dermatitis": {
+      "precision": 0.7101,
+      "recall": 0.8033,
+      "f1": 0.7538,
+      "support": 61
+    }
+  },
+  "confusion_matrix": {
+    "labels": [
+      "Chronic dermatitis",
+      "Lichen planus",
+      "Pityriasis rosea",
+      "Pityriasis rubra pilaris",
+      "Psoriasis",
+      "Seborrheic dermatitis"
+    ],
+    "values": [
+      [
+        41,
+        0,
+        0,
+        3,
+        0,
+        8
+      ],
+      [
+        1,
+        69,
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        36,
+        0,
+        4,
+        6
+      ],
+      [
+        3,
+        0,
+        0,
+        15,
+        2,
+        0
+      ],
+      [
+        1,
+        0,
+        1,
+        1,
+        103,
+        6
+      ],
+      [
+        7,
+        0,
+        0,
+        0,
+        5,
+        49
+      ]
+    ]
+  }
+}
